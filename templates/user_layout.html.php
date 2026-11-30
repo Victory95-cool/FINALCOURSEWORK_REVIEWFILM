@@ -28,6 +28,7 @@ $sitePath = rtrim($sitePath, '/');
         <div class="account-actions">
             <?php if ($isReviewerSignedIn): ?>
                 <form action="<?= htmlspecialchars($sitePath, ENT_QUOTES, 'UTF-8') ?>/Login/logout.php" method="post" onsubmit="return confirm('Are you sure you want to sign out?');">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf->token(), ENT_QUOTES, 'UTF-8') ?>">
                     <button type="submit" class="btn-signout">Sign Out</button>
                 </form>
             <?php else: ?>

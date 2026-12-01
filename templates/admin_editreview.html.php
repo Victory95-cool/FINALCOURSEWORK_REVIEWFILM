@@ -39,8 +39,6 @@
         <option value="5" <?= ($review['rating'] == 5) ? 'selected' : '' ?>>5⭐</option>
     </select>
 
-    <label for="meme-image">Replace meme image (JPG, PNG, or WebP; up to 5 MB):</label>
-    <input type="file" id="meme-image" name="meme_image" accept="image/jpeg,image/png,image/webp">
     <?php if (!empty($review['image_path'])): ?>
         <div style="margin: 12px 0;">
             <label>Current meme image:</label>

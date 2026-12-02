@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 26, 2026 at 09:13 AM
+-- Generation Time: Dec 02, 2026 at 04:12 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -41,7 +41,7 @@ CREATE TABLE `admins` (
 --
 
 INSERT INTO `admins` (`id`, `username`, `email`, `password`, `created_at`, `avatar_path`) VALUES
-(1, 'Victor', 'victor@rv.com', '$2y$10$JTSZBeX4IXwdeU3k0yVcLubxIcMJaCrOWg/Y6sI4ZHmzj/T5H2nrG', '2026-10-21 03:41:29', 'images/avatars/cfd42690800f127e3e20343f1a770e3c.jpg');
+(1, 'Victor', 'victor@review.local', '$2y$10$JTSZBeX4IXwdeU3k0yVcLubxIcMJaCrOWg/Y6sI4ZHmzj/T5H2nrG', '2026-10-21 03:41:29', 'images/avatars/cfd42690800f127e3e20343f1a770e3c.jpg');
 
 -- --------------------------------------------------------
 
@@ -72,7 +72,10 @@ INSERT INTO `conversations` (`id`, `subject`, `created_at`) VALUES
 (32, 'NEW MOVIE 🐦‍🔥🐦‍🔥', '2026-04-24 03:51:09'),
 (33, 'NEW MOPVIE', '2026-05-15 06:26:06'),
 (34, 'Add new film', '2026-11-02 15:48:26'),
-(40, 'Renew', '2026-11-12 10:13:40');
+(40, 'Renew', '2026-11-12 10:13:40'),
+(41, 'I need you ', '2026-11-28 19:33:11'),
+(42, 'Good for you', '2026-11-28 19:34:00'),
+(44, 'Add new film', '2026-12-02 02:41:32');
 
 -- --------------------------------------------------------
 
@@ -128,7 +131,6 @@ INSERT INTO `film` (`id`, `title`, `released_year`, `created_at`, `genre_id`, `p
 (1, 'Inception', '2010', '2026-03-06 17:25:45', 3, 'images/Inception.jpg', 'Dom Cobb is a skilled thief and the absolute best in the dangerous art of extraction: stealing valuable secrets from deep within the subconscious during the dream state. Cobb rare ability has made him a coveted player in the treacherous world of corporate espionage, but it has also made him an international fugitive. Now offered a chance at redemption, Cobb and his team must pull off the impossible: inception. Instead of stealing an idea, they must plant one into the mind of a corporate heir, all while Cobb battles the manifestations of his own tragic past that threaten the mission.', 3),
 (2, 'Interstellar', '2014', '2026-03-06 17:25:45', 3, 'images/Interstellar.jpg', 'In a future where Earth is being ravaged by blight and dust storms, humanity is on the brink of extinction. Cooper, a former NASA pilot turned farmer, is recruited for a secret mission to find a new home for the human race among the stars. Leaving behind his family, Cooper leads a team of scientists through a newly discovered wormhole near Saturn. As they explore alien worlds where time moves differently due to gravitational time dilation, Cooper must balance the weight of humanity survival against the deep longing to return to his daughter, Murph.', 3),
 (3, 'The Dark Knight', '2008', '2026-03-06 17:25:45', 2, 'images/The_Dark_Knight.jpg', 'Batman raises the stakes in his war on crime in Gotham City, working alongside Lieutenant Jim Gordon and District Attorney Harvey Dent to dismantle the remaining criminal organizations. The partnership proves effective until they find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known as The Joker. This theatrical villain seeks to prove that anyone can be corrupted and that order is a fragile illusion, forcing Batman to confront the thin line between heroism and vigilantism as the city descends into anarchy.', 3),
-(4, 'Avatar', '2009', '2026-03-06 17:25:45', 3, 'images/Avatar.jpg', 'Jake Sully is a paraplegic former Marine who takes his late twin brother place on a mission to the distant moon of Pandora. There, he infiltrates the indigenous Navi people using a biological vessel called an \"Avatar\". As he falls in love with the chieftain daughter, Neytiri, and learns the sacred connection between the Navi and their environment, Jake finds himself at the center of an escalating conflict. He must eventually choose between the militaristic RDA corporation, which seeks to mine the moons precious \"Unobtanium,\" and the Navi people who fight for their survival and the preservation of their home, Eywa.', 1),
 (5, 'Titanic', '1997', '2026-03-06 17:25:45', 4, 'images/Titanic.jpg', 'Rose DeWitt Bukater is a 17-year-old high-society girl who feels trapped by the stifling expectations of her class and an impending forced marriage. On the maiden voyage of the R.M.S. Titanic, she meets Jack Dawson, a free-spirited, working-class artist. Despite their drastically different backgrounds, a passionate romance blossoms between them. Their forbidden love story unfolds against the backdrop of the \"unsinkable\" ship tragic encounter with a massive iceberg, turning a journey of luxury into a desperate struggle for survival.', 1),
 (6, 'Rush Hour', '1998', '2026-03-13 14:31:08', 1, 'images/Rush_Hour.jpg', 'When the daughter of a Chinese diplomat is kidnapped in Los Angeles, Hong Kong top police inspector, Lee, is sent to help the investigation. The FBI, wanting no outside interference, assigns a loud-mouthed, rebellious LAPD detective named James Carter to \"babysit\" Lee and keep him away from the case. The two couldnt be more different, but after a series of hilarious misunderstandings and high-octane action, they realize they must work together to outsmart the kidnappers and uncover a vast criminal conspiracy.', 4),
 (13, 'Avengers: Endgame', '2019', '2026-04-04 20:26:09', 2, 'images/Avengers_Endgame.jpg', 'Picking up after the cataclysmic events of Avengers: Infinity War, the universe is in ruins as half of all life has been erased by the Mad Titan, Thanos. The surviving heroes remain scattered and defeated, grieving the loss of their friends and families. However, a glimmer of hope arises when Scott Lang returns from the Quantum Realm, suggesting a desperate plan to travel back through time and retrieve the Infinity Stones. The Avengers must reunite, overcome their internal conflicts, and mount one final, time-spanning heist that leads to an earth-shattering final battle to restore balance to the universe.', 2),
@@ -138,7 +140,8 @@ INSERT INTO `film` (`id`, `title`, `released_year`, `created_at`, `genre_id`, `p
 (26, 'The Amazing Spiderman', '2012', '2026-04-11 19:08:05', 2, 'images/The_Amazing_Spiderman.jpg', 'After Peter Parker is bitten by a genetically altered spider, he gains newfound, spider-like powers and ventures out to save the city from the machinations of a mysterious reptilian foe.', 8),
 (27, 'Warrior', '2011', '2026-04-14 14:20:30', 7, 'images/Warrior.jpg', 'The youngest son of an alcoholic former boxer returns home, where he\'s trained by his father for competition in a mixed martial arts tournament - a path that puts the fighter on a collision course with his estranged, older brother.', 9),
 (30, 'Big George Foreman', '2023', '2026-04-16 03:29:26', 7, 'images/Big_George_Foreman.jpg', 'Fueled by an impoverished childhood, George Foreman channeled his anger into becoming an Olympic Gold medalist and World Heavyweight Champion, followed by a near-death experience that took him from the boxing ring to the pulpit.', 11),
-(34, 'Avengers: Doomsday', '2026', '2026-11-02 23:39:53', 2, 'images/Doomsday.jpg', 'Heroes from three different worlds must unite when they\'re thrust together to confront a catastrophic danger that could destroy everything they know.', 2);
+(34, 'Avengers: Doomsday', '2026', '2026-11-02 23:39:53', 2, 'images/Doomsday.jpg', 'Heroes from three different worlds must unite when they\'re thrust together to confront a catastrophic danger that could destroy everything they know.', 2),
+(37, 'Fight Club', '1999', '2026-12-01 15:50:38', 5, 'images/posters/e8aa985329f11179114bcfc7ba82cef0.jpg', 'An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into much more.', 12);
 
 -- --------------------------------------------------------
 
@@ -173,11 +176,6 @@ INSERT INTO `film_stars` (`film_id`, `star_id`) VALUES
 (3, 36),
 (3, 37),
 (3, 38),
-(4, 5),
-(4, 6),
-(4, 7),
-(4, 26),
-(4, 27),
 (5, 11),
 (5, 20),
 (5, 21),
@@ -224,7 +222,10 @@ INSERT INTO `film_stars` (`film_id`, `star_id`) VALUES
 (34, 8),
 (34, 10),
 (34, 28),
-(34, 75);
+(34, 75),
+(37, 72),
+(37, 73),
+(37, 74);
 
 -- --------------------------------------------------------
 
@@ -262,6 +263,7 @@ CREATE TABLE `mails_box` (
   `conversation_id` int(11) NOT NULL,
   `sender` enum('reviewer','admin') NOT NULL,
   `reviewers_id` int(11) DEFAULT NULL,
+  `admin_id` int(11) DEFAULT NULL,
   `subject` varchar(255) NOT NULL,
   `body` text NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
@@ -272,27 +274,35 @@ CREATE TABLE `mails_box` (
 -- Dumping data for table `mails_box`
 --
 
-INSERT INTO `mails_box` (`id`, `conversation_id`, `sender`, `reviewers_id`, `subject`, `body`, `created_at`, `is_read`) VALUES
-(32, 21, 'reviewer', 27, 'Make an Account', 'Can you help my friend make an account for him, please?', '2026-04-12 14:05:49', 1),
-(33, 21, 'admin', 27, 'Re: Make an Account', 'Sure', '2026-04-12 14:06:07', 1),
-(35, 21, 'reviewer', 27, 'Re: Make an Account', 'Thks', '2026-04-12 14:14:44', 1),
-(37, 21, 'admin', 27, 'Re: Make an Account', 'You got it dude', '2026-04-12 14:21:14', 1),
-(38, 21, 'admin', 27, 'Re: Make an Account', 'Have a nice day!!', '2026-04-12 14:21:30', 1),
-(41, 26, 'reviewer', 27, 'Add Film', 'Add Warrior', '2026-04-14 07:28:48', 1),
-(42, 26, 'admin', 27, 'Re: Add Film', 'Oke', '2026-04-14 07:29:13', 1),
-(43, 27, 'admin', 27, 'NEW MOVIE 🐦‍🔥🐦‍🔥', 'Warrior has been updated to the movie list. Make youself at home and enjoy it!!', '2026-04-14 10:05:00', 1),
-(44, 28, 'reviewer', 27, 'Add Film', 'I want to see a film called Thor: Ragnarok', '2026-04-14 18:55:20', 1),
-(45, 29, 'reviewer', 27, 'A Request for a Movie', 'I would love to see a new movie about passion and love', '2026-04-15 19:39:22', 1),
-(46, 29, 'admin', 27, 'Re: A Request for a Movie', 'Sure', '2026-04-15 19:46:55', 1),
-(47, 30, 'admin', 27, 'NEW MOVIE 🐦‍🔥🐦‍🔥', 'Big George Foreman is on the way! Hope you enjoy it', '2026-04-15 19:54:41', 1),
-(48, 31, 'reviewer', 27, 'A Request for a Movie', 'Add Hulk', '2026-04-24 03:48:03', 1),
-(49, 31, 'admin', 27, 'Re: A Request for a Movie', 'Ok', '2026-04-24 03:48:41', 1),
-(50, 32, 'admin', 38, 'NEW MOVIE 🐦‍🔥🐦‍🔥', 'hulk is coming', '2026-04-24 03:51:09', 0),
-(51, 33, 'admin', 27, 'NEW MOPVIE', 'CHANI WOOJI ra phim', '2026-05-15 06:26:06', 1),
-(52, 34, 'reviewer', 27, 'Add new film', 'add a new film in 2026, pls!', '2026-11-02 15:48:26', 1),
-(53, 34, 'admin', 27, 'Re: Add new film', 'sure', '2026-11-02 15:48:47', 1),
-(60, 40, 'reviewer', 63, 'Renew', 'Add new films', '2026-11-12 10:13:40', 1),
-(61, 40, 'admin', 63, 'Re: Renew', 'Aight, bet', '2026-11-12 10:14:09', 1);
+INSERT INTO `mails_box` (`id`, `conversation_id`, `sender`, `reviewers_id`, `admin_id`, `subject`, `body`, `created_at`, `is_read`) VALUES
+(32, 21, 'reviewer', 27, NULL, 'Make an Account', 'Can you help my friend make an account for him, please?', '2026-04-12 14:05:49', 1),
+(33, 21, 'admin', 27, 1, 'Re: Make an Account', 'Sure', '2026-04-12 14:06:07', 1),
+(35, 21, 'reviewer', 27, NULL, 'Re: Make an Account', 'Thks', '2026-04-12 14:14:44', 1),
+(37, 21, 'admin', 27, 1, 'Re: Make an Account', 'You got it dude', '2026-04-12 14:21:14', 1),
+(38, 21, 'admin', 27, 1, 'Re: Make an Account', 'Have a nice day!!', '2026-04-12 14:21:30', 1),
+(41, 26, 'reviewer', 27, NULL, 'Add Film', 'Add Warrior', '2026-04-14 07:28:48', 1),
+(42, 26, 'admin', 27, 1, 'Re: Add Film', 'Oke', '2026-04-14 07:29:13', 1),
+(43, 27, 'admin', 27, 1, 'NEW MOVIE 🐦‍🔥🐦‍🔥', 'Warrior has been updated to the movie list. Make youself at home and enjoy it!!', '2026-04-14 10:05:00', 1),
+(44, 28, 'reviewer', 27, NULL, 'Add Film', 'I want to see a film called Thor: Ragnarok', '2026-04-14 18:55:20', 1),
+(45, 29, 'reviewer', 27, NULL, 'A Request for a Movie', 'I would love to see a new movie about passion and love', '2026-04-15 19:39:22', 1),
+(46, 29, 'admin', 27, 1, 'Re: A Request for a Movie', 'Sure', '2026-04-15 19:46:55', 1),
+(47, 30, 'admin', 27, 1, 'NEW MOVIE 🐦‍🔥🐦‍🔥', 'Big George Foreman is on the way! Hope you enjoy it', '2026-04-15 19:54:41', 1),
+(48, 31, 'reviewer', 27, NULL, 'A Request for a Movie', 'Add Hulk', '2026-04-24 03:48:03', 1),
+(49, 31, 'admin', 27, 1, 'Re: A Request for a Movie', 'Ok', '2026-04-24 03:48:41', 1),
+(50, 32, 'admin', 38, 1, 'NEW MOVIE 🐦‍🔥🐦‍🔥', 'hulk is coming', '2026-04-24 03:51:09', 0),
+(51, 33, 'admin', 27, 1, 'NEW MOPVIE', 'CHANI WOOJI ra phim', '2026-05-15 06:26:06', 1),
+(52, 34, 'reviewer', 27, NULL, 'Add new film', 'add a new film in 2026, pls!', '2026-11-02 15:48:26', 1),
+(53, 34, 'admin', 27, 1, 'Re: Add new film', 'sure', '2026-11-02 15:48:47', 1),
+(60, 40, 'reviewer', 63, NULL, 'Renew', 'Add new films', '2026-11-12 10:13:40', 1),
+(61, 40, 'admin', 63, 1, 'Re: Renew', 'Aight, bet', '2026-11-12 10:14:09', 1),
+(62, 41, 'reviewer', 27, NULL, 'I need you ', 'Add RUsso in doomdays', '2026-11-28 19:33:11', 1),
+(63, 41, 'admin', 27, 1, 'Re: I need you ', 'aigt', '2026-11-28 19:33:37', 1),
+(64, 42, 'admin', 63, 1, 'Good for you', 'Marriage', '2026-11-28 19:34:00', 1),
+(65, 41, 'admin', 27, 1, 'Re: I need you ', 'ok', '2026-11-28 19:39:23', 1),
+(66, 41, 'admin', 27, 1, 'Re: I need you ', 'okokoko', '2026-11-28 19:39:27', 1),
+(67, 41, 'reviewer', 27, NULL, 'Re: I need you ', 'ok', '2026-11-28 19:39:44', 0),
+(73, 44, 'reviewer', 63, NULL, 'Add new film', 'can you add Barbie?', '2026-12-02 02:41:32', 1),
+(74, 44, 'admin', 63, 1, 'Re: Add new film', 'Sure', '2026-12-02 02:41:57', 1);
 
 -- --------------------------------------------------------
 
@@ -308,13 +318,6 @@ CREATE TABLE `password_reset` (
   `used_at` datetime DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `password_reset`
---
-
-INSERT INTO `password_reset` (`id`, `reviewer_id`, `token_hash`, `expires_at`, `used_at`, `created_at`) VALUES
-(22, 27, '131891449f33b8f8dbe07f2c0bea286db98b80a550d8b41bfc88a3346e3a9a45', '2026-11-18 13:00:07', NULL, '2026-11-18 12:00:07');
 
 -- --------------------------------------------------------
 
@@ -339,7 +342,6 @@ CREATE TABLE `review` (
 INSERT INTO `review` (`id`, `review_text`, `rating`, `review_date`, `reviewers_id`, `film_id`, `image_path`) VALUES
 (1, 'The infinity time in space gave me the feeling i\'d never have before', 5, '2026-03-27 17:06:42', 2, 2, NULL),
 (2, 'This Action Movie is one of the best DC movie ever!🔥', 5, '2026-03-27 17:06:42', 3, 3, NULL),
-(3, 'A beautiful story about space and humanity.', 5, '2026-03-27 15:29:00', 4, 4, NULL),
 (4, 'What an amazing movie', 4, '2026-04-12 00:48:26', 5, 20, NULL),
 (5, 'This movie had brought me to the mysterious feeling and I\'d never experienced before', 5, '2026-03-27 17:06:42', 6, 1, NULL),
 (6, 'I am Batmannnn!!!', 5, '2026-03-27 17:06:42', 2, 3, NULL),
@@ -360,7 +362,11 @@ INSERT INTO `review` (`id`, `review_text`, `rating`, `review_date`, `reviewers_i
 (42, 'Amazing', 5, '2026-11-10 14:29:03', 27, 26, NULL),
 (46, 'All Kneel to DOOOMMMM!!!', 5, '2026-11-05 01:23:07', 27, 34, NULL),
 (47, 'Terrified as DOOM', 5, '2026-11-16 16:13:50', 63, 34, NULL),
-(49, 'great', 5, '2026-11-23 00:18:36', 27, 13, NULL);
+(49, 'great', 5, '2026-11-23 00:18:36', 27, 13, NULL),
+(52, 'That\'s your joke for Jokes', 5, '2026-12-01 15:46:15', 64, 25, 'images/review-images/b14a7668f69455e0e60c1221e0e651e4.jpg'),
+(53, 'That\'s horrible as hell', 3, '2026-12-01 17:33:43', 27, 25, 'images/review-images/eb14a47705b95ba24e7b53a3266d588d.jpg'),
+(54, 'First Rule: Not mention about ***** ****', 5, '2026-12-01 15:52:34', 27, 37, 'images/review-images/58099b4e11a90653f38dc962215c77ce.jpg'),
+(55, 'Lovely and tragedy', 5, '2026-12-01 17:20:47', 63, 5, 'images/review-images/a1a6f84749844f438b7fef9d95c4fe15.jpg');
 
 -- --------------------------------------------------------
 
@@ -404,7 +410,8 @@ INSERT INTO `reviewers` (`id`, `username`, `phone_number`, `email`, `created_at`
 (58, 'Phuc Le', '0789123456', 'billyphucle@gmail.com', '2026-11-05 00:53:47', '$2y$10$2g8wF.4XXA83AUXJ7NBqLuaa/DbfylBtsgigzgV7U3Pdw/BP43Wc6', 0, NULL, NULL, NULL),
 (60, 'Tommy Shelby', '0987654789', 'Tamthanlan@gre.ac.uk', '2026-11-11 09:45:10', '$2y$10$SE6lAvZDPqu89F/NiQysRuRj9AugcMgnkFVR/Nx08wl3djTlIxvYq', 1, 'Banned because you\'re humiliating', '2026-11-11 10:50:32', NULL),
 (61, 'Phat Dao', '1234567891', 'phat@gmail.com', '2026-11-11 12:22:43', '$2y$10$rDAOW0/7SAd7XdnXJCxy/.ecY/TS8MeTB8jp3tF7PHaJNYWLAcMTW', 0, NULL, NULL, NULL),
-(63, 'GhHan', '0337127828', 'ghalinhz@gre.ac.uk', '2026-11-12 17:08:36', '$2y$10$lKQevMyI.8qbqqU2OKVR.uyh8FIVuFOR7HeOZrj6hqHWd.hzhNNa.', 0, NULL, NULL, 'images/avatars/unknown avatar.jpg');
+(63, 'GhHan', '0337127829', 'giahanliz@gre.ac.uk', '2026-11-12 17:08:36', '$2y$10$w2szJGzFpQFqkRMwJLLD1uqXrYBnJDujfVlBShwYKiU89rGQ/73O2', 0, NULL, NULL, 'images/avatars/unknown avatar.jpg'),
+(64, 'Natele', '0786124432', 'Nguyen@gmail.com', '2026-12-01 00:33:47', '$2y$10$vbxDm7CdktSlDr12YkM3J.ah07fZIvoWmPIZYHXPH0qs6GC.nx3jm', 0, NULL, NULL, 'images/avatars/unknown avatar.jpg');
 
 -- --------------------------------------------------------
 
@@ -517,6 +524,7 @@ CREATE TABLE `watchlist` (
 INSERT INTO `watchlist` (`reviewer_id`, `film_id`, `added_at`) VALUES
 (27, 27, '2026-11-18 03:17:48'),
 (27, 30, '2026-11-11 05:10:06'),
+(27, 34, '2026-11-26 10:09:18'),
 (63, 30, '2026-11-16 08:40:20');
 
 --
@@ -571,7 +579,8 @@ ALTER TABLE `genre`
 ALTER TABLE `mails_box`
   ADD PRIMARY KEY (`id`),
   ADD KEY `conversation_id` (`conversation_id`),
-  ADD KEY `reviewers_id` (`reviewers_id`);
+  ADD KEY `reviewers_id` (`reviewers_id`),
+  ADD KEY `fk_mails_box_admin` (`admin_id`);
 
 --
 -- Indexes for table `password_reset`
@@ -626,7 +635,7 @@ ALTER TABLE `admins`
 -- AUTO_INCREMENT for table `conversations`
 --
 ALTER TABLE `conversations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
 
 --
 -- AUTO_INCREMENT for table `directors`
@@ -638,7 +647,7 @@ ALTER TABLE `directors`
 -- AUTO_INCREMENT for table `film`
 --
 ALTER TABLE `film`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT for table `genre`
@@ -650,25 +659,25 @@ ALTER TABLE `genre`
 -- AUTO_INCREMENT for table `mails_box`
 --
 ALTER TABLE `mails_box`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=62;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
 
 --
 -- AUTO_INCREMENT for table `password_reset`
 --
 ALTER TABLE `password_reset`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `review`
 --
 ALTER TABLE `review`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
 
 --
 -- AUTO_INCREMENT for table `reviewers`
 --
 ALTER TABLE `reviewers`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
 
 --
 -- AUTO_INCREMENT for table `stars`
@@ -698,6 +707,7 @@ ALTER TABLE `film_stars`
 -- Constraints for table `mails_box`
 --
 ALTER TABLE `mails_box`
+  ADD CONSTRAINT `fk_mails_box_admin` FOREIGN KEY (`admin_id`) REFERENCES `admins` (`id`) ON DELETE SET NULL,
   ADD CONSTRAINT `mails_box_ibfk_1` FOREIGN KEY (`conversation_id`) REFERENCES `conversations` (`id`),
   ADD CONSTRAINT `mails_box_ibfk_2` FOREIGN KEY (`reviewers_id`) REFERENCES `reviewers` (`id`);
 

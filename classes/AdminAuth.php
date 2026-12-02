@@ -12,6 +12,7 @@ class AdminAuth
         $_SESSION['Authorised'] = 'Y';
         $_SESSION['admin_id'] = (int) $admin['id'];
         $_SESSION['admin_username'] = $admin['username'];
+        $_SESSION['admin_email']= $admin['email'];
     }
 
     public function isAuthenticated()
@@ -31,7 +32,7 @@ class AdminAuth
             session_start();
         }
 
-        unset($_SESSION['Authorised'], $_SESSION['admin_id'], $_SESSION['admin_username']);
+        unset($_SESSION['Authorised'], $_SESSION['admin_id'], $_SESSION['admin_username'], $_SESSION['admin_email']);
         session_regenerate_id(true);
     }
 }

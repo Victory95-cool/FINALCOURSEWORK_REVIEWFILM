@@ -27,7 +27,7 @@
                 <p class="error"><?= $error ?></p>
             <?php endif; ?>
 
-            <label for="username">Name</label>
+            <label for="username">Name/Email</label>
             <input type="text" id="username" name="admin_user" required autocomplete="new-password">
 
             <label for="password">Password</label>

@@ -4,17 +4,17 @@ session_start();
 require_once __DIR__ . '/../../includes/bootstrap.php';
 $database = Database::getConnection();
 
-$usernameInput = $_POST['admin_user'] ?? '';
+$identifierInput = $_POST['admin_user'] ?? '';
 $csrf->assertValid($_POST['csrf_token'] ?? null);
 $password = $_POST['admin_password'] ?? '';
-$username = is_string($usernameInput) ? trim($usernameInput) : '';
+$identifier = is_string($identifierInput) ? trim($identifierInput) : '';
 
-if ($username === '' || !is_string($password) || $password === '') {
+if ($identifier === '' || !is_string($password) || $password === '') {
     header("Location: Login.php?error=empty");
     exit();
 }
 
-$admin = $adminModel->getAdminByUsername($database, $username);
+$admin = $adminModel->findByLogin($database, $identifier);
 
 if ($admin && password_verify($password, $admin['password'])) {
     $adminAuth->signIn($admin);

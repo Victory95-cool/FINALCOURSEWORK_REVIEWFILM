@@ -2,10 +2,24 @@
 
 class Admin extends User
 {
-    // Tìm admin theo tên đăng nhập
+    // Fetch admin by username
     public function getAdminByUsername($pdo, $username)
     {
         return $this->fetchByUsername($pdo, 'admins', $username);
+    }
+
+    public function findByLogin($pdo, $identifier)
+    {
+        return Database::query(
+            $pdo,
+            'SELECT * FROM admins
+             WHERE username = :username OR email = :email
+             LIMIT 1',
+            [
+                ':username' => $identifier,
+                ':email' => $identifier
+            ]
+        )->fetch();
     }
 
     public function getById($pdo, $id)

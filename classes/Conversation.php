@@ -21,18 +21,17 @@ class Conversation
     }
 
     // Admin gửi mail mới cho reviewer
-    public function adminCreateConversation($pdo, $subject, $reviewer_id, $body, $admin_id = null)
+    public function adminCreateConversation($pdo, $subject, $reviewer_id, $body)
     {
         Database::query($pdo, "INSERT INTO conversations (subject, created_at) VALUES (:subject, NOW())", [
             ':subject' => $subject
         ]);
         $conversation_id = $pdo->lastInsertId();
 
-        Database::query($pdo, "INSERT INTO mails_box (conversation_id, sender, reviewers_id, admin_id, subject, body, created_at, is_read) 
-                               VALUES (:cid, 'admin', :rid, :aid, :subject, :body, NOW(), 0)", [
+        Database::query($pdo, "INSERT INTO mails_box (conversation_id, sender, reviewers_id, subject, body, created_at, is_read) 
+                               VALUES (:cid, 'admin', :rid, :subject, :body, NOW(), 0)", [
             ':cid' => $conversation_id,
             ':rid' => $reviewer_id,
-            ':aid' => $this->adminIdOrNull($admin_id),
             ':subject' => $subject,
             ':body' => $body
         ]);
@@ -46,11 +45,9 @@ class Conversation
         $parameters = [':cid' => $conversation_id];
         $sql = "SELECT 
                     m.*, 
-                    r.username,
-                    a.username AS admin_username 
+                    r.username 
                 FROM mails_box m
                 LEFT JOIN reviewers r ON m.reviewers_id = r.id
-                LEFT JOIN admins a ON m.admin_id = a.id
                 WHERE m.conversation_id = :cid
                 ORDER BY m.created_at ASC";
 
@@ -59,26 +56,18 @@ class Conversation
     }
 
     // Trả lời một cuộc hội thoại
-    public function replyToConversation($pdo, $conversation_id, $sender_role, $reviewer_id, $subject, $body, $admin_id = null)
+    public function replyToConversation($pdo, $conversation_id, $sender_role, $reviewer_id, $subject, $body)
     {
-        $sql = "INSERT INTO mails_box (conversation_id, sender, reviewers_id, admin_id, subject, body, created_at, is_read)
-                VALUES (:cid, :sender, :rid, :aid, :subject, :body, NOW(), 0)";
+        $sql = "INSERT INTO mails_box (conversation_id, sender, reviewers_id, subject, body, created_at, is_read)
+                VALUES (:cid, :sender, :rid, :subject, :body, NOW(), 0)";
 
         Database::query($pdo, $sql, [
             ':cid' => $conversation_id,
             ':sender' => $sender_role,
             ':rid' => $reviewer_id,
-            ':aid' => ($sender_role === 'admin') ? $this->adminIdOrNull($admin_id) : null,
             ':subject' => $subject,
             ':body' => $body
         ]);
-    }
-
-    // Chỉ tin nhắn của admin mới gắn admin_id; tin reviewer để NULL
-    private function adminIdOrNull($admin_id)
-    {
-        $admin_id = filter_var($admin_id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-        return $admin_id === false ? null : (int) $admin_id;
     }
 
     // Đánh dấu đã đọc các tin nhắn của người gửi bên kia

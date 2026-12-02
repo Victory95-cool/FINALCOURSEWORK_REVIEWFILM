@@ -6,7 +6,7 @@
             <div class="glass-bubble <?= $mail['sender'] === 'admin' ? 'msg-admin' : 'msg-reviewer' ?>">
                 <div class="msg-header">
                     <strong style="color: var(--accent);">
-                        <?= $mail['sender'] === 'admin' ? htmlspecialchars($mail['admin_username'] ?? 'Admin') : 'Reviewer: ' . htmlspecialchars($mail['username'] ?? '') ?>
+                        <?= $mail['sender'] === 'admin' ? 'Admin' : 'Reviewer: ' . htmlspecialchars($mail['username'] ?? '') ?>
                         <span class="review-date" style="font-weight: normal; border:none; padding:0; margin-left:10px;">
                             (Date: <?= date('d/m/Y H:i:s', strtotime($mail['created_at'])) ?>)
                         </span>

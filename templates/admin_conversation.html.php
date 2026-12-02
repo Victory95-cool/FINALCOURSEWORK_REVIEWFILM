@@ -8,7 +8,7 @@
                     <strong style="color: var(--accent);">
                         <?php
                         if ($mail['sender'] === 'admin') {
-                            echo htmlspecialchars($mail['admin_username'] ?? 'Admin');
+                            echo "Admin";
                         } else {
                             echo "Reviewer: " . htmlspecialchars($mail['username'] ?? '');
                         }

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2026 at 04:12 AM
+-- Generation Time: Dec 02, 2026 at 02:01 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -75,7 +75,8 @@ INSERT INTO `conversations` (`id`, `subject`, `created_at`) VALUES
 (40, 'Renew', '2026-11-12 10:13:40'),
 (41, 'I need you ', '2026-11-28 19:33:11'),
 (42, 'Good for you', '2026-11-28 19:34:00'),
-(44, 'Add new film', '2026-12-02 02:41:32');
+(44, 'Add new film', '2026-12-02 02:41:32'),
+(45, 'Add new film', '2026-12-02 12:26:53');
 
 -- --------------------------------------------------------
 
@@ -302,7 +303,9 @@ INSERT INTO `mails_box` (`id`, `conversation_id`, `sender`, `reviewers_id`, `adm
 (66, 41, 'admin', 27, 1, 'Re: I need you ', 'okokoko', '2026-11-28 19:39:27', 1),
 (67, 41, 'reviewer', 27, NULL, 'Re: I need you ', 'ok', '2026-11-28 19:39:44', 0),
 (73, 44, 'reviewer', 63, NULL, 'Add new film', 'can you add Barbie?', '2026-12-02 02:41:32', 1),
-(74, 44, 'admin', 63, 1, 'Re: Add new film', 'Sure', '2026-12-02 02:41:57', 1);
+(74, 44, 'admin', 63, 1, 'Re: Add new film', 'Sure', '2026-12-02 02:41:57', 1),
+(75, 45, 'reviewer', 63, NULL, 'Add new film', 'Add Oddyseus\r\n', '2026-12-02 12:26:53', 1),
+(76, 45, 'admin', 63, NULL, 'Re: Add new film', 'Oke', '2026-12-02 12:30:11', 0);
 
 -- --------------------------------------------------------
 
@@ -366,7 +369,8 @@ INSERT INTO `review` (`id`, `review_text`, `rating`, `review_date`, `reviewers_i
 (52, 'That\'s your joke for Jokes', 5, '2026-12-01 15:46:15', 64, 25, 'images/review-images/b14a7668f69455e0e60c1221e0e651e4.jpg'),
 (53, 'That\'s horrible as hell', 3, '2026-12-01 17:33:43', 27, 25, 'images/review-images/eb14a47705b95ba24e7b53a3266d588d.jpg'),
 (54, 'First Rule: Not mention about ***** ****', 5, '2026-12-01 15:52:34', 27, 37, 'images/review-images/58099b4e11a90653f38dc962215c77ce.jpg'),
-(55, 'Lovely and tragedy', 5, '2026-12-01 17:20:47', 63, 5, 'images/review-images/a1a6f84749844f438b7fef9d95c4fe15.jpg');
+(55, 'Lovely and tragedy', 5, '2026-12-01 17:20:47', 63, 5, 'images/review-images/a1a6f84749844f438b7fef9d95c4fe15.jpg'),
+(56, 'Good movie', 5, '2026-12-02 19:46:30', 63, 27, 'images/review-images/31f423f060d8c3025e10aef7c9edd879.jpg');
 
 -- --------------------------------------------------------
 
@@ -401,7 +405,7 @@ INSERT INTO `reviewers` (`id`, `username`, `phone_number`, `email`, `created_at`
 (14, 'Victor Lam', '09659055941', 'victor123@gmail.com', '2026-04-05 01:46:05', NULL, 0, NULL, NULL, NULL),
 (15, 'Jason Todd', '0834567812', 'jason@gmail.com', '2026-04-05 01:55:28', NULL, 0, NULL, NULL, NULL),
 (21, 'Bao Willy', '1234567890', 'willy@gmail.com', '2026-04-07 17:28:00', NULL, 0, NULL, NULL, NULL),
-(27, 'Dave Tran', '0337127828', 'dave@gmail.com', '2026-04-11 23:51:59', '$2y$10$gWlGL4BsjIm3/Snka6WUpOXNf.9ty7DANAw.Dt2QoR1NRvdJ3SHrO', 0, NULL, NULL, 'images/avatars/f709c8faacdb14506bc24aff27adf02b.jpg'),
+(27, 'Dave Tran', '0337127828', 'dave@gmail.com', '2026-04-11 23:51:59', '$2y$10$Sslo6jWiP1vGLgaV39AikOfX0rbv1i3pO3W/6j9gz/Z20BSafZIIO', 0, NULL, NULL, 'images/avatars/f709c8faacdb14506bc24aff27adf02b.jpg'),
 (36, 'Victor', '0965905941', 'victor@gmail.com', '2026-04-16 21:53:03', NULL, 0, NULL, NULL, NULL),
 (38, 'Hoàng samson', '1111111111', 'samson@gmail.com', '2026-04-24 10:50:02', NULL, 0, NULL, NULL, NULL),
 (39, 'Tommy', '1234567890', 'tommy@gmail.com', '2026-10-28 10:56:24', NULL, 0, NULL, NULL, NULL),
@@ -411,7 +415,7 @@ INSERT INTO `reviewers` (`id`, `username`, `phone_number`, `email`, `created_at`
 (60, 'Tommy Shelby', '0987654789', 'Tamthanlan@gre.ac.uk', '2026-11-11 09:45:10', '$2y$10$SE6lAvZDPqu89F/NiQysRuRj9AugcMgnkFVR/Nx08wl3djTlIxvYq', 1, 'Banned because you\'re humiliating', '2026-11-11 10:50:32', NULL),
 (61, 'Phat Dao', '1234567891', 'phat@gmail.com', '2026-11-11 12:22:43', '$2y$10$rDAOW0/7SAd7XdnXJCxy/.ecY/TS8MeTB8jp3tF7PHaJNYWLAcMTW', 0, NULL, NULL, NULL),
 (63, 'GhHan', '0337127829', 'giahanliz@gre.ac.uk', '2026-11-12 17:08:36', '$2y$10$w2szJGzFpQFqkRMwJLLD1uqXrYBnJDujfVlBShwYKiU89rGQ/73O2', 0, NULL, NULL, 'images/avatars/unknown avatar.jpg'),
-(64, 'Natele', '0786124432', 'Nguyen@gmail.com', '2026-12-01 00:33:47', '$2y$10$vbxDm7CdktSlDr12YkM3J.ah07fZIvoWmPIZYHXPH0qs6GC.nx3jm', 0, NULL, NULL, 'images/avatars/unknown avatar.jpg');
+(64, 'Natele', '0786124432', 'Nguyen@gmail.com', '2026-12-01 00:33:47', '$2y$10$vbxDm7CdktSlDr12YkM3J.ah07fZIvoWmPIZYHXPH0qs6GC.nx3jm', 1, 'Humiliating Principles', '2026-12-02 18:58:06', 'images/avatars/unknown avatar.jpg');
 
 -- --------------------------------------------------------
 
@@ -635,7 +639,7 @@ ALTER TABLE `admins`
 -- AUTO_INCREMENT for table `conversations`
 --
 ALTER TABLE `conversations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=46;
 
 --
 -- AUTO_INCREMENT for table `directors`
@@ -659,19 +663,19 @@ ALTER TABLE `genre`
 -- AUTO_INCREMENT for table `mails_box`
 --
 ALTER TABLE `mails_box`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
 
 --
 -- AUTO_INCREMENT for table `password_reset`
 --
 ALTER TABLE `password_reset`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `review`
 --
 ALTER TABLE `review`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
 
 --
 -- AUTO_INCREMENT for table `reviewers`

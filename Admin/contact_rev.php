@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['admin_send_new'])) {
     $body = $_POST['message'];
 
     if (!empty($body) && !empty($reviewer_id)) {
-        $conversationModel->adminCreateConversation($database, $subject, $reviewer_id, $body, $_SESSION['admin_id'] ?? null);
+        $conversationModel->adminCreateConversation($database, $subject, $reviewer_id, $body);
 
         header("Location: mailbox_admin.php?status=sent_success");
         exit();

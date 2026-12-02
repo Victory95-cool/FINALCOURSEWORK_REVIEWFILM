@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_reply'])) {
     $subject = "Re: " . $_POST['subject'];
     $body = $_POST['reply_message'];
 
-    $conversationModel->replyToConversation($database, $conv_id, 'admin', $rev_id, $subject, $body, $_SESSION['admin_id'] ?? null);
+    $conversationModel->replyToConversation($database, $conv_id, 'admin', $rev_id, $subject, $body);
 
     header("Location: conversation.php?id=" . $conv_id . "&status=sent");
     exit();

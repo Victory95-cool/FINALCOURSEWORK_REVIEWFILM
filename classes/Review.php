@@ -2,7 +2,7 @@
 
 class Review
 {
-    // Đếm tổng số review
+    // Count total number of reviews in the database
     public function totalReview($pdo)
     {
         $query = Database::query($pdo, "SELECT COUNT(*) FROM review");
@@ -41,7 +41,7 @@ class Review
         ])->fetchColumn();
     }
 
-    // Cập nhật nội dung và điểm của một review
+    // Update review (with optional film_id and image_path)
     public function updateReview($pdo, $reviewid, $reviewtext, $rating, $film_id = null, $imagePath = null)
     {
         $sql = 'UPDATE review
@@ -69,7 +69,7 @@ class Review
         Database::query($pdo, $sql, $parameters);
     }
 
-    // Thêm review mới (tự tìm hoặc tạo reviewer theo tên)
+    // Insert a new review, creating a reviewer if they don't exist
     public function insertReview($pdo, $review_text, $rating, $reviewers_name, $film_id)
     {
         try {
@@ -123,7 +123,7 @@ class Review
         );
     }
 
-    // Lấy một review theo id (kèm tên phim và poster)
+    // Get a single review by its ID, including film poster and title
     public function getReview($pdo, $id)
     {
         $parameters = [':id' => $id];
@@ -135,7 +135,7 @@ class Review
         return $query->fetch();
     }
 
-    // Liệt kê review, có tìm kiếm và sắp xếp
+    // List all reviews with optional search, sorting, and pagination
     public function allReviewsFiltered($pdo, $search = '', $sort = 'r.review_date DESC', $limit = null, $offset = 0)
     {
         $sql = 'SELECT r.id, r.reviewers_id, r.review_text, r.rating, r.review_date, rev.username, f.title, g.name AS genre, f.poster
@@ -163,7 +163,7 @@ class Review
         return Database::query($pdo, $sql, $parameters)->fetchAll();
     }
 
-    // Xóa một review
+    // Delete a review by its ID
     public function deleteReview($pdo, $id)
     {
         Database::query($pdo, 'DELETE FROM review WHERE id = :id', [':id' => $id]);

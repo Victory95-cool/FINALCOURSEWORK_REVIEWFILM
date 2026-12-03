@@ -27,14 +27,12 @@
         <label for="password">Password (at least 8 characters)</label>
         <div class="password-wrapper">
             <input type="password" name="password" id="password" minlength="8" autocomplete="new-password" required>
-            <!-- Truyền id của input và context (this) vào hàm -->
             <span onclick="togglePassword('password', this)" class="toggle-password">👁</span>
         </div>
 
         <label for="password_confirmation">Confirm Password</label>
         <div class="password-wrapper">
             <input type="password" name="password_confirmation" id="password_confirmation" minlength="8" autocomplete="new-password" required>
-            <!-- Truyền id của input confirm và context (this) vào hàm -->
             <span onclick="togglePassword('password_confirmation', this)" class="toggle-password">👁</span>
         </div>
 

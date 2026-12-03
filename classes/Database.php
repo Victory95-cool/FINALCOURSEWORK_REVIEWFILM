@@ -2,10 +2,8 @@
 
 class Database
 {
-    // Giữ một kết nối PDO duy nhất cho cả trang
     private static $pdo = null;
 
-    // Trả về kết nối PDO, tự tạo lần đầu tiên được gọi
     public static function getConnection()
     {
         if (self::$pdo === null) {
@@ -19,7 +17,6 @@ class Database
         return self::$pdo;
     }
 
-    // Chuẩn bị và thực thi một câu SQL (thay cho hàm query() cũ)
     public static function query($pdo, $sql, $parameters = [])
     {
         $query = $pdo->prepare($sql);

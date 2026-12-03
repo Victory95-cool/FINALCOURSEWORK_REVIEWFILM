@@ -70,7 +70,6 @@
         box-sizing: border-box;
         color: white;
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        /* Nội dung luôn nằm bên trái bên trong bong bóng */
         text-align: left;
     }
 

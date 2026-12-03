@@ -2,7 +2,6 @@
 
 class Reviewer extends User
 {
-    // Đếm tổng số reviewer
     public function totalReviewers($pdo)
     {
         $query = Database::query($pdo, "SELECT COUNT(*) FROM reviewers");
@@ -25,7 +24,6 @@ class Reviewer extends User
         return $query->fetchColumn();
     }
 
-    // Liệt kê reviewer, có tìm kiếm và sắp xếp
     public function allReviewers($pdo, $search = '', $sort = 'created_at DESC', $limit = null, $offset = 0)
     {
         $sql = 'SELECT id, username, email, phone_number, created_at, is_banned, ban_message
@@ -45,7 +43,6 @@ class Reviewer extends User
         return Database::query($pdo, $sql, $parameters)->fetchAll();
     }
 
-    // Lấy một reviewer theo id
     public function getReviewers($pdo, $id)
     {
         $parameters = [':id' => $id];
@@ -108,7 +105,6 @@ class Reviewer extends User
         Database::query($pdo, $sql, $parameters);
     }
 
-    // Thêm reviewer mới (báo lỗi nếu username đã tồn tại)
     public function insertReviewer($pdo, $username, $phone, $email, $passwordHash = null)
     {
         if (!is_string($username) || !is_string($phone) || !is_string($email)) {
@@ -231,7 +227,6 @@ class Reviewer extends User
         }
     }
 
-    // Cập nhật thông tin reviewer
     public function updateReviewer($pdo, $id, $username, $phone, $email)
     {
         if (!is_string($username) || !is_string($phone) || !is_string($email)) {
@@ -274,7 +269,6 @@ class Reviewer extends User
         Database::query($pdo, $sql, $parameters);
     }
 
-    // Kiểm tra email đã tồn tại chưa (dùng ở trang đăng ký)
     public function emailExists($pdo, $email)
     {
         $query = Database::query(
@@ -326,7 +320,6 @@ class Reviewer extends User
         )->rowCount() > 0;
     }
 
-    // Xóa reviewer và các dữ liệu liên quan
     public function deleteReviewers($pdo, $id)
     {
         Database::query($pdo, 'DELETE FROM mails_box WHERE reviewers_id = :id', [':id' => $id]);

@@ -1,6 +1,5 @@
 <?php
 
-// Lớp cơ sở chung cho Admin và Reviewer
 abstract class User
 {
     protected $id;
@@ -36,8 +35,6 @@ abstract class User
         return $this->phoneNumber;
     }
 
-    // Hàm dùng chung: tìm một người dùng theo tên đăng nhập
-    // $table = 'admins' hoặc 'reviewers'
     protected function fetchByUsername($pdo, $table, $username)
     {
         $query = Database::query(

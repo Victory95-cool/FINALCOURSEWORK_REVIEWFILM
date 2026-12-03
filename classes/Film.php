@@ -2,7 +2,6 @@
 
 class Film
 {
-    // Lấy một bộ phim theo id
     public function getFilm($pdo, $id)
     {
         $parameters = [':id' => $id];
@@ -10,7 +9,6 @@ class Film
         return $query->fetch();
     }
 
-    // Lấy danh sách genre
     public function allGenres($pdo)
     {
         $query = Database::query($pdo, 'SELECT id, name FROM genre ORDER BY name ASC');
@@ -118,7 +116,6 @@ class Film
         return is_file($file) ? $file : null;
     }
 
-    // Thêm phim mới (kèm đạo diễn và diễn viên)
     public function insertFilm($pdo, $title, $genre_id, $released_year, $poster, $description, $director_name, $cast_array)
     {
         if ($this->duplicateExists($pdo, $title, $released_year)) {
@@ -154,7 +151,6 @@ class Film
         }
     }
 
-    // Liệt kê phim, có tìm kiếm theo nhiều tiêu chí
     public function allFilms($pdo, $search = '', $genre_id = '', $year_range = '', $sort = 'f.id DESC', $director = '', $limit = null, $offset = 0)
     {
         [$where, $parameters] = $this->filmFilterQuery($search, $genre_id, $year_range, $director);
@@ -212,7 +208,6 @@ class Film
         return [$where, $parameters];
     }
 
-    // Cập nhật phim
     public function updateFilm($pdo, $id, $title, $genre_id, $released_year, $poster, $description, $director_name, $cast_array)
     {
         if ($this->duplicateExists($pdo, $title, $released_year, $id)) {
@@ -256,14 +251,12 @@ class Film
         }
     }
 
-    // Xóa phim và các review liên quan
     public function deleteFilm($pdo, $id)
     {
         Database::query($pdo, 'DELETE FROM review WHERE film_id = :id', [':id' => $id]);
         Database::query($pdo, 'DELETE FROM film WHERE id = :id', [':id' => $id]);
     }
 
-    // Lấy chi tiết phim (kèm genre, đạo diễn, diễn viên)
     public function getFilmDetails($pdo, $id)
     {
         $parameters = [':id' => $id];
@@ -280,7 +273,6 @@ class Film
         return $query->fetch();
     }
 
-    // Lấy các review của một phim
     public function totalReviewsForFilm($pdo, $filmId)
     {
         return (int) Database::query(
@@ -301,7 +293,6 @@ class Film
         return Database::query($pdo, $sql, [':film_id' => $film_id])->fetchAll();
     }
 
-    // Lấy điểm trung bình và tổng số review của một phim
     public function getFilmStats($pdo, $film_id)
     {
         $sql = 'SELECT AVG(rating) as avg_rating, COUNT(*) as total_count 
@@ -311,7 +302,6 @@ class Film
         return $stmt->fetch();
     }
 
-    // Tìm entity (director/star) theo tên, tạo mới nếu chưa có
     public function getOrCreateEntity($pdo, $tableName, $name)
     {
         $name = trim($name);
@@ -326,13 +316,11 @@ class Film
         return $pdo->lastInsertId();
     }
 
-    // Lấy danh sách đạo diễn
     public function allDirectors($pdo)
     {
         return Database::query($pdo, 'SELECT name FROM directors ORDER BY name DESC')->fetchAll();
     }
 
-    // Lấy danh sách diễn viên
     public function allStars($pdo)
     {
         return Database::query($pdo, 'SELECT name FROM stars ORDER BY name DESC')->fetchAll();

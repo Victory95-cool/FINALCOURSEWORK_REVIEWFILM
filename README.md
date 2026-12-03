@@ -1,58 +1,55 @@
-# Film Review Management System ver2
+# Film Review Management System
 
-A web application for managing films and film reviews with two roles:
+A role-based PHP/MySQL web application for managing films, film reviews, reviewer accounts, watchlists, and administrator-reviewer conversations.
 
-- **Reviewer**: register, sign in, browse films, write reviews, manage a watchlist, and message administrators.
-- **Admin**: manage films, reviewers, reviews, avatars, banned accounts, and messages.
-
-The project is built with plain PHP, MySQL/MariaDB, HTML, CSS, and JavaScript, and is intended to run on XAMPP.
+The project runs on XAMPP and uses server-rendered PHP templates with plain CSS and JavaScript.
 
 ## Features
 
-### Reviewers
+### Reviewer
 
-- Register and sign in with a username or email address.
-- Reset passwords through a time-limited reset link.
-- Browse, search, filter, and view film details.
-- Submit reviews using a 1-10 rating with an optional meme image.
-- Edit or delete reviews owned by the reviewer.
-- Manage profile details, avatars, watchlists, and rating statistics.
-- Send messages to administrators and follow conversation threads.
-- View the ban message assigned by an administrator.
+- Register and sign in with a username or email.
+- Reset an account password with a time-limited reset token.
+- Search and filter films by title, genre, director, star, year, and rating.
+- View film details, cast, director, and paginated reviews.
+- Submit, edit, and delete owned reviews.
+- Attach an image to a review.
+- Maintain a watchlist and profile avatar.
+- Send messages to administrators and reply inside conversation threads.
+- View an administrator-assigned ban message.
 
-### Administrators
+### Administrator
 
-- Sign in through a separate admin interface.
-- Add, edit, and delete films.
-- Manage directors, genres, and cast members.
-- Moderate, edit, and delete reviews.
-- Add, edit, ban, or unban reviewer accounts.
-- Update administrator details and avatar.
-- Manage the mailbox and respond to reviewers.
+- Sign in through a separate administrator area.
+- Create, edit, search, filter, and delete films.
+- Manage film genres, directors, cast, posters, and descriptions.
+- Create, edit, search, sort, and delete reviews.
+- Create, edit, search, ban, unban, and delete reviewer accounts.
+- Update administrator profile details and avatar.
+- Read and respond to reviewer conversations in the mailbox.
 
-### Security and data handling
+### Security
 
-- Database access uses PDO and parameterized queries.
-- Passwords are stored with `password_hash()` and verified with `password_verify()`.
-- CSRF tokens protect state-changing operations.
-- Input, ownership, upload type, MIME type, and file size are validated server-side.
-- Poster and review images support JPG, PNG, and WebP formats up to 5 MB.
-- Duplicate validation covers film title and release year, reviewer name/email/phone, and poster content.
-- Pages and update operations are restricted according to session and role.
+- PDO with prepared statements.
+- Password hashing with `password_hash()` and verification with `password_verify()`.
+- CSRF validation for state-changing requests.
+- Server-side input, ownership, file type, MIME type, and file size checks.
+- Role-based session checks for reviewer and administrator areas.
+- One-hour password reset tokens stored as SHA-256 hashes.
 
 ## Technology
 
 | Component | Technology |
 |---|---|
-| Backend | PHP 7+ / PHP 8 |
+| Backend | PHP |
 | Database | MySQL or MariaDB |
 | Database API | PDO |
 | Frontend | HTML5, CSS3, JavaScript |
-| Icons | Font Awesome 6.5.1 |
-| Fonts | Google Fonts |
-| Multi-select UI | Select2 4.1.0 |
+| Development environment | XAMPP |
+| Icons | Font Awesome |
+| Director/star selection | jQuery + Select2 |
 
-## Project structure
+## Project Structure
 
 ```text
 Films/
@@ -167,27 +164,27 @@ Films/
 ├── finalcoursework.sql             # Database schema and seed data
 └── README.md                       # Project documentation
 ```
-## Component/Architecture
+
+## Architecture Diagram
 [![Architecture diagram of victory95-cool/finalcoursework_reviewfilm](https://gitdiagram.com/victory95-cool/finalcoursework_reviewfilm/diagram.png)](https://gitdiagram.com/victory95-cool/finalcoursework_reviewfilm?utm_source=readme&utm_medium=picture)
 
-## XAMPP installation
+## Installation
 
 ### Requirements
 
-- XAMPP for Windows.
-- Apache and MySQL/MariaDB.
-- PHP 7 or newer; PHP 8.2 is recommended.
+- XAMPP with Apache and MySQL/MariaDB.
+- PHP 7.4 or newer.
 - A modern web browser.
 
-### Steps
+### Setup
 
-1. Place the project in the XAMPP web directory:
+1. Copy the project to the XAMPP document root, for example:
 
    ```text
    D:\xampp\htdocs\COMP1842\Coursework - Baseline\Films
    ```
 
-2. Open XAMPP Control Panel and start **Apache** and **MySQL**.
+2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
 
 3. Open phpMyAdmin:
 
@@ -195,110 +192,96 @@ Films/
    http://localhost/phpmyadmin
    ```
 
-4. Create a database named `finalcoursework`, then import:
+4. Create a database named `finalcoursework`.
 
-   ```text
-   finalcoursework.sql
-   ```
+5. Import `finalcoursework.sql` into the new database.
 
-5. Check the database settings in `classes/Database.php`:
+6. Verify the connection settings in `classes/Database.php`:
 
    ```php
-   new PDO(
-       'mysql:host=localhost;dbname=finalcoursework;charset=utf8mb4',
-       'root',
-       ''
-   );
+   'mysql:host=localhost; dbname=finalcoursework; charset=utf8mb4'
    ```
 
-   Change `dbname`, the username, or the password if your local MySQL configuration differs.
+   Update the host, database name, username, or password if your XAMPP configuration differs.
 
-6. Open the application:
+7. Open the application through localhost, for example:
 
    ```text
    http://localhost/COMP1842/Coursework%20-%20Baseline/Films/
    ```
 
-   Alternatively, use the actual project path configured on your machine.
+## Main Routes
 
-## Sign-in accounts
-
-### Reviewer
-
-- Registration: `Login/addreviewers.php`
-- Sign-in: `Login/signin.php`
-- Some sample SQL accounts do not have passwords. Use `Login/password_reset.php` to set a password using the account email.
-- On localhost, the password reset link is shown directly for testing convenience.
-
-### Admin
-
-- Open `Admin/login/Login.php`.
-- Sample administrator credentials are stored in the `admins` table in `finalcoursework.sql`.
-- The sample account stores a password hash, not a plain-text password.
-
-## Main pages
-
-| Role | Path | Purpose |
+| Role | URL | Purpose |
 |---|---|---|
 | Public | `index.php` | Home page |
-| Public | `films.php` | Film list |
+| Public | `films.php` | Search and browse films |
 | Public | `filmdetail.php?id=<film_id>` | Film details and reviews |
-| Reviewer | `Login/signin.php` | Sign in |
 | Reviewer | `Login/addreviewers.php` | Registration |
+| Reviewer | `Login/signin.php` | Sign in |
 | Reviewer | `Login/password_reset.php` | Password reset |
+| Reviewer | `user_profile.php` | Profile, avatar, and watchlist |
 | Reviewer | `addreview.php` | Submit a review |
-| Reviewer | `user_profile.php` | Profile and watchlist |
-| Reviewer | `mailbox_reviewer.php` | Mailbox |
-| Admin | `Admin/login/Login.php` | Sign in |
-| Admin | `Admin/films.php` | Manage films |
-| Admin | `Admin/admin_review.php` | Manage reviews |
-| Admin | `Admin/reviewers.php` | Manage reviewers |
-| Admin | `Admin/mailbox_admin.php` | Administrator mailbox |
+| Reviewer | `mailbox_reviewer.php` | Inbox |
+| Administrator | `Admin/login/Login.php` | Administrator sign in |
+| Administrator | `Admin/films.php` | Film management |
+| Administrator | `Admin/admin_review.php` | Review management |
+| Administrator | `Admin/reviewers.php` | Reviewer management |
+| Administrator | `Admin/mailbox_admin.php` | Administrator mailbox |
+
+## Database
+
+The SQL dump creates and seeds the following core tables:
+
+- `admins`
+- `reviewers`
+- `film`
+- `genre`
+- `directors`
+- `stars`
+- `film_stars`
+- `review`
+- `watchlist`
+- `conversations`
+- `mails_box`
+- `password_reset`
+
+Existing reviewer accounts may contain a password hash or no password at all. Use the password-reset page to assign a password to an existing account.
+
+## Upload Directories
+
+- Film posters: `images/`
+- Profile avatars: `images/avatars/`
+- Review images: `images/review-images/`
+- Other root media: `images/`
+
+The Apache process must have read access to these folders and write access where uploads are enabled.
 
 ## Usage
 
-### Reviewer
-
-1. Register an account or reset the password for an existing account.
-2. Sign in and open the film list.
-3. Select a film to view details and reviews, and add it to the watchlist.
-4. Open the review page to submit a text review and rating.
-5. Open the profile page to update account details, avatar, or watchlist.
-6. Use `Contact Admin` or `Mail Box` to communicate with the administrator.
-
-### Admin
-
-1. Sign in through the administrator area.
-2. Open `Films` to add, edit, or delete films.
-3. Open `Reviews` to moderate reviews.
-4. Open `Reviewers` to update or ban accounts.
-5. Open `Mail Box` to read and respond to messages.
-
-## Data and upload directories
-
-- Film posters: `images/`
-- Reviewer/admin avatars: `images/avatars/`
-- Review meme images: `images/review-images/`
-- SQL file: `finalcoursework.sql`
-
-Ensure that `images/`, `images/avatars/`, and `images/review-images/` exist and that Apache has write permissions.
+1. Register a reviewer account or reset an existing account password.
+2. Sign in and browse the film catalogue.
+3. Open a film, read its reviews, and add it to the watchlist.
+4. Submit a rating and optional review image.
+5. Update profile details and avatar from the reviewer profile page.
+6. Use the mailbox to communicate with administrators.
+7. Sign in through the administrator area to manage films, reviews, and accounts.
 
 ## Troubleshooting
 
-| Issue | Solution |
+| Problem | Check |
 |---|---|
-| Database connection fails | Verify that MySQL is running and check the database name and PDO settings |
-| SQL import fails | Create an empty `finalcoursework` database, select `utf8mb4`, and import again |
-| CSS or images do not load | Check folder names, URLs, and file permissions |
-| Image uploads fail | Check upload directory write permissions and the 5 MB file-size limit |
-| Reviewer sign-in fails | Use password reset or create a new account |
-| Reset link does not work | Verify that the token is valid, unused, and accessed through the correct host |
-| Admin/reviewer sessions end unexpectedly | Check browser cookies and the PHP session configuration |
+| Database connection fails | Apache/MySQL status, database name, and PDO credentials |
+| SQL import fails | Create an empty `finalcoursework` database and use the utf8mb4 collation |
+| Styles or images do not load | Project URL, folder names, relative paths, and Apache permissions |
+| Upload fails | Directory existence, PHP upload settings, and Apache write permissions |
+| Password reset link fails | Token expiry, token usage, and the correct localhost project URL |
+| Reset email is not sent | Configure PHP mail hosting or use the local reset-link view |
+| Session ends unexpectedly | PHP session settings and browser cookies |
 
-## Project information
+## Project Information
 
 - **Course:** COMP1842
-- **Author:** [Victory95-cool](https://github.com/Victory95-cool)
 - **Repository:** [Victory95-cool/FINALCOURSEWORK_COMP1841_REVIEWFILM](https://github.com/Victory95-cool/FINALCOURSEWORK_COMP1841_REVIEWFILM)
 - **Purpose:** Coursework and educational demonstration
-- **Last updated:** November 23, 2026
+- **Last updated:** December 3, 2026
